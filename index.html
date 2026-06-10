@@ -9,10 +9,11 @@
         .container{
             width: 400px;
             margin: 0 auto;
-            border: 4px  #0055ff;
+            border: 4px  #464648;
             padding: 20px;
             border-radius: 10px;
             background-color: #ccddff;
+            margin-top: 100px;
         }
 
       .heading {
@@ -33,16 +34,21 @@
       .btn-del {
         background-color: tomato;
         color: white;
-        font-size: 8px;
+       
         border: none;
-        border-radius: 20px;
         cursor: pointer;
-        height: 12px;
+        height: 17px;
       }
 
       .tasks-container {
         height: 250px;
-        overflow-y: scroll;
+        overflow-y: auto;
+        -ms-overflow-style: none; /* IE and Edge */
+        scrollbar-width: none; /* Firefox */
+      }
+
+      .tasks-container::-webkit-scrollbar {
+        display: none; /* Chrome, Safari, Opera */
       }
 
       .task-input-container {
@@ -57,7 +63,7 @@
         border-radius: 10px;
         padding: 5px 10px;
         font-size: 20px;
-        border: 1px solid #0055ff;
+        border: 1px solid #323335;
       }
 
       .btn-add {
@@ -110,10 +116,12 @@
 
         for (const task of tasks) {
           tasksContainer.innerHTML += `
-        <div class="todo-item">
+        <div class="todo-item"
+        type="circle"
+        >
           ${task}
-          <button class="btn-del" type="button" onclick="deleteTask('${task}')">
-            Delete
+          <button class="btn-del" type="button" onclick="deleteTask('${task}')" aria-label="Delete task">
+            &times;
           </button>
         </div>
         `;
